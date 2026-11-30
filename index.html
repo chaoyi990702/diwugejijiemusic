@@ -54,6 +54,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .ico{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#fff,#e6eefa);box-shadow:0 4px 12px rgba(110,130,185,.18)}
 .ico svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .act.locked{background:rgba(255,255,255,.4)}
+.warn{margin:0 0 16px;padding:14px 20px;border-radius:26px;background:rgba(255,244,214,.85);border:1px solid #fff;font-size:13px;line-height:1.7;color:#8a6a3a;box-shadow:0 6px 18px rgba(200,170,110,.2)}
 /* top bar */
 .bar{display:flex;align-items:center;gap:14px;margin-bottom:10px}
 .back{width:46px;height:46px;border-radius:50%;background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow);display:grid;place-items:center}
@@ -128,7 +129,9 @@ const CH=[
 ];
 const ACT={1:'第一幕',2:'第二幕'};
 const $=s=>document.querySelector(s), app=$('#app');
-const au=new Audio(); au.loop=true; au.preload='metadata'; au.setAttribute('playsinline','');
+const au=document.createElement('audio'); au.loop=true; au.preload='auto'; au.setAttribute('playsinline',''); au.setAttribute('webkit-playsinline',''); au.style.display='none'; document.body.appendChild(au);
+const inApp=/Instagram|FBAN|FBAV|MicroMessenger|Line\/|TikTok|musical_ly|Snapchat|Threads/i.test(navigator.userAgent);
+const warn='<div class="warn">你正在 App 内置浏览器里，声音可能无法播放。请点右上角“···”或分享图标，选择“在浏览器中打开”。</div>';
 const I={
  back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
  next:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
@@ -158,6 +161,7 @@ function home(){
   <p class="en">The Fifth Season</p>
   <p class="tag">回忆是生命的第五个季节</p>
  </header>
+ ${inApp?warn:''}
  <div class="stack">
   <button class="act" data-go="#/1"><span class="txt"><span class="big">第一幕</span><small>选择你的角色，听属于你的声音</small></span><span class="ico">${I.ear}</span></button>
   <button class="act locked" data-go="#/2"><span class="txt"><span class="big">第二幕</span><small>请等 DM 通知翻开下一幕再打开</small></span><span class="ico">${I.lock}</span></button>
@@ -189,7 +193,7 @@ function player(a,c){
  const pp=$('#pp'),sk=$('#sk'),card=$('#card'),lp=$('#lp');
  const sync=()=>{const d=au.duration||0,p=d?au.currentTime/d*100:0;sk.value=d?au.currentTime/d*1000:0;sk.style.setProperty('--p',p+'%');$('#t1').textContent=fmt(au.currentTime);$('#t2').textContent=fmt(d)};
  const ui=()=>{pp.innerHTML=au.paused?I.play:I.pause;card.classList.toggle('playing',!au.paused)};
- au.ontimeupdate=sync;au.onloadedmetadata=sync;au.onplay=ui;au.onpause=ui;au.onerror=()=>{$('#er').textContent='音频暂时打不开，请检查网络后刷新页面'};
+ au.ontimeupdate=sync;au.onloadedmetadata=sync;au.onplay=ui;au.onpause=ui;au.onerror=()=>{$('#er').textContent=inApp?'App 内置浏览器无法播放，请点右上角“···”选择在浏览器中打开':'音频暂时打不开，请检查网络后刷新页面'};
  pp.onclick=()=>{$('#er').textContent='';au.paused?au.play().catch(()=>{$('#er').textContent='无法播放，请再点一次'}):au.pause()};
  sk.oninput=()=>{if(au.duration)au.currentTime=sk.value/1000*au.duration;sync()};
  lp.onclick=()=>{au.loop=!au.loop;lp.classList.toggle('off',!au.loop);lp.querySelector('span').textContent=au.loop?'循环播放中':'循环已关闭'};
