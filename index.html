@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c9dcee">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>第五个季节</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#46507a; --ink-soft:#7a86a8; --mist:#c9dcee; --sky:#e3edf7; --blush:#f4dfe8; --cream:#fdf3ea; --gold:#f6d489;
+  --glass:rgba(255,255,255,.58); --line:rgba(255,255,255,.9); --shadow:0 12px 32px rgba(110,130,185,.2);
+  --serif:"Noto Serif SC","Songti SC","STSong",serif; --brush:"Ma Shan Zheng","STKaiti","KaiTi","Kaiti SC",serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:var(--serif);color:var(--ink);
+  background:linear-gradient(180deg,#b9d3ea 0%,#d9e7f4 32%,#efe3ee 66%,#fbeee4 100%) fixed;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  overflow-x:hidden;
+}
+/* scene */
+.scene{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.scene .rays{position:absolute;inset:0;background:radial-gradient(ellipse at 92% -6%,rgba(255,255,255,.95),rgba(255,255,255,0) 48%)}
+.scene .cloud{position:absolute;border-radius:50%;filter:blur(26px);background:rgba(255,255,255,.7)}
+.scene .c1{width:260px;height:120px;left:-70px;top:44%}
+.scene .c2{width:300px;height:140px;left:-40px;top:58%;background:rgba(214,226,246,.8)}
+.scene .c3{width:220px;height:100px;right:-60px;top:30%;background:rgba(250,224,236,.7)}
+.scene .sea{position:absolute;left:0;right:0;bottom:0;height:24vh;background:linear-gradient(180deg,rgba(186,205,238,0),#b9c9ec 38%,#a9bde6 100%)}
+.scene .sea::before{content:"";position:absolute;left:0;right:0;top:0;height:26px;background:radial-gradient(18px 10px at 18px 100%,transparent 98%,rgba(255,255,255,.5) 100%) 0 0/36px 26px repeat-x;opacity:.7}
+.scene .light{position:absolute;right:calc(10px + env(safe-area-inset-right));bottom:calc(20vh - 6px);width:74px;filter:drop-shadow(0 0 16px rgba(255,236,190,.95))}
+.scene .boat{position:absolute;left:14%;bottom:6vh;width:92px;animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-7px) rotate(-2deg)}}
+.view{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:22px 22px calc(28vh + env(safe-area-inset-bottom));min-height:100vh}
+/* home */
+.hero{text-align:center;padding:34px 0 26px}
+.team{margin:0;font-size:13px;color:var(--ink-soft);letter-spacing:.12em}
+h1.title{font-family:var(--brush);font-weight:400;font-size:clamp(68px,22vw,100px);line-height:1.05;margin:14px 0 4px;color:#4b5679;text-shadow:0 3px 18px rgba(255,255,255,.9)}
+.en{margin:0;font-size:15px;color:var(--ink-soft);letter-spacing:.14em}
+.tag{margin:20px 0 0;font-size:15px;color:var(--ink)}
+.stack{display:grid;gap:16px;margin-top:12px}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.act{width:100%;text-align:left;padding:22px 24px;border-radius:34px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:var(--shadow);display:flex;align-items:center;gap:16px;transition:transform .15s}
+.act:active{transform:scale(.98)}
+.act .big{font-family:var(--brush);font-size:34px;line-height:1;color:var(--ink)}
+.act .txt{flex:1;display:grid;gap:6px}
+.act small{font-size:13px;color:var(--ink-soft);line-height:1.5}
+.ico{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#fff,#e6eefa);box-shadow:0 4px 12px rgba(110,130,185,.18)}
+.ico svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.act.locked{background:rgba(255,255,255,.4)}
+/* top bar */
+.bar{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.back{width:46px;height:46px;border-radius:50%;background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow);display:grid;place-items:center}
+.back svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bar h2{margin:0;font-family:var(--brush);font-weight:400;font-size:38px;color:var(--ink)}
+.note{margin:6px 4px 22px;font-size:14px;line-height:1.7;color:var(--ink-soft)}
+.group{margin:22px 4px 10px;font-size:15px;color:var(--ink-soft);letter-spacing:.2em}
+.rows{display:grid;gap:12px}
+.row{display:flex;align-items:center;gap:14px;width:100%;padding:12px 18px 12px 12px;border-radius:999px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 8px 22px rgba(110,130,185,.15);text-align:left;transition:transform .15s}
+.row:active{transform:scale(.98)}
+.av{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-family:var(--brush);font-size:26px;color:#fff;background:linear-gradient(135deg,#9db8e3,#c9a9d6)}
+.f .av{background:linear-gradient(135deg,#f2b5c8,#f6cf9d)}
+.row .nm{flex:1;font-size:19px;font-weight:600}
+.row svg{width:20px;height:20px;stroke:var(--ink-soft);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* player */
+.card{margin-top:18px;padding:34px 24px 28px;border-radius:44px;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:var(--shadow);text-align:center}
+.halo{position:relative;width:132px;height:132px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;font-family:var(--brush);font-size:64px;color:#fff;background:linear-gradient(135deg,#9db8e3,#c9a9d6);box-shadow:0 0 0 10px rgba(255,255,255,.55),0 0 40px rgba(255,236,190,.9)}
+.f .halo{background:linear-gradient(135deg,#f2b5c8,#f6cf9d)}
+.halo::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px solid rgba(255,255,255,.9);opacity:0}
+.playing .halo::after{animation:ring 2.4s ease-out infinite}
+@keyframes ring{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.35)}}
+.who{font-size:26px;font-weight:600;margin:0}
+.which{margin:4px 0 22px;font-size:14px;color:var(--ink-soft)}
+.play{width:92px;height:92px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:linear-gradient(135deg,#7f93c9,#a98fcf);box-shadow:0 12px 26px rgba(120,120,200,.4);transition:transform .15s}
+.play:active{transform:scale(.94)}
+.play svg{width:38px;height:38px;fill:#fff}
+.seek{margin:28px 0 6px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:999px;outline:0;background:linear-gradient(90deg,#8d9fd2 var(--p,0%),rgba(255,255,255,.85) var(--p,0%));box-shadow:inset 0 1px 3px rgba(110,130,185,.25)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 3px 10px rgba(90,110,170,.45)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:#fff;box-shadow:0 3px 10px rgba(90,110,170,.45)}
+.time{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.loop{margin-top:22px;padding:12px 22px;border-radius:999px;background:rgba(255,255,255,.8);border:1px solid var(--line);font-size:14px;display:inline-flex;align-items:center;gap:8px;box-shadow:0 4px 14px rgba(110,130,185,.15)}
+.loop svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.loop.off{opacity:.6}
+.err{margin:16px 0 0;font-size:13px;color:#b0607a;min-height:1em}
+/* passcode sheet */
+.mask{position:fixed;inset:0;z-index:5;background:rgba(80,95,140,.32);display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.sheet{width:100%;max-width:520px;padding:30px 24px calc(26px + env(safe-area-inset-bottom));border-radius:40px 40px 0 0;background:linear-gradient(180deg,#fff,#f6eef6);box-shadow:0 -12px 40px rgba(80,95,140,.25);animation:up .28s cubic-bezier(.2,.9,.3,1)}
+@keyframes up{from{transform:translateY(40%);opacity:.4}}
+.sheet h3{margin:0 0 6px;font-family:var(--brush);font-weight:400;font-size:30px}
+.sheet p{margin:0 0 18px;font-size:14px;line-height:1.7;color:var(--ink-soft)}
+.sheet input[type=text]{width:100%;height:56px;padding:0 24px;border-radius:999px;border:2px solid #d9e2f3;background:#fff;font:inherit;font-size:17px;color:var(--ink);outline:0}
+.sheet input[type=text]:focus{border-color:#8d9fd2}
+.sheet.shake input[type=text]{border-color:#e39ab0;animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.btns{display:flex;gap:12px;margin-top:16px}
+.btn{flex:1;height:54px;border-radius:999px;font-size:17px}
+.btn.ghost{background:#eef2fa;color:var(--ink)}
+.btn.main{flex:1.6;background:linear-gradient(135deg,#7f93c9,#a98fcf);color:#fff;box-shadow:0 8px 20px rgba(120,120,200,.35)}
+:focus-visible{outline:3px solid #8d9fd2;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="scene" aria-hidden="true">
+  <div class="rays"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+  <div class="sea"></div>
+  <svg class="light" viewBox="0 0 80 170"><polygon points="31,66 49,66 57,152 23,152" fill="#fff"/><polygon points="29,96 51,96 53,112 27,112" fill="#e4e9f6"/><rect x="26" y="58" width="28" height="8" rx="3" fill="#dfe5f4"/><rect x="31" y="40" width="18" height="18" rx="4" fill="#ffe3a0"/><polygon points="28,40 52,40 40,26" fill="#c9a98f"/><rect x="36" y="124" width="8" height="28" rx="4" fill="#d7ddee"/></svg>
+  <svg class="boat" viewBox="0 0 100 60"><circle cx="50" cy="16" r="13" fill="rgba(255,244,210,.95)"/><polygon points="6,26 94,26 76,52 24,52" fill="#f5f0fa"/><polygon points="50,26 94,26 76,52 50,52" fill="#d8cdea"/></svg>
+</div>
+<main id="app" class="view"></main>
+
+<script>
+const CH=[
+ {id:'yunian',n:'余年',g:'m',k:['mucizhang','穆慈樟']},
+ {id:'hangyuye',n:'航于野',g:'m',k:['bailan','白兰']},
+ {id:'baiyunsheng',n:'白云生',g:'m',k:['linzaiqing','林再青']},
+ {id:'mucizhang',n:'穆慈樟',g:'f',k:['yunian','余年']},
+ {id:'bailan',n:'白兰',g:'f',k:['hangyuye','航于野']},
+ {id:'linzaiqing',n:'林再青',g:'f',k:['baiyunsheng','白云生']}
+];
+const ACT={1:'第一幕',2:'第二幕'};
+const $=s=>document.querySelector(s), app=$('#app');
+const au=new Audio(); au.loop=true; au.preload='metadata'; au.setAttribute('playsinline','');
+const I={
+ back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
+ next:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
+ lock:'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="3"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>',
+ open:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+ ear:'<svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="14" width="4" height="6" rx="2"/><rect x="17" y="14" width="4" height="6" rx="2"/></svg>',
+ loop:'<svg viewBox="0 0 24 24"><path d="M17 3l3 3-3 3"/><path d="M4 11V9a3 3 0 013-3h13"/><path d="M7 21l-3-3 3-3"/><path d="M20 13v2a3 3 0 01-3 3H4"/></svg>',
+ play:'<svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 001.5.9l10.5-6.5a1 1 0 000-1.8L9.5 4.6A1 1 0 008 5.5z"/></svg>',
+ pause:'<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4.2" height="14" rx="2"/><rect x="13.8" y="5" width="4.2" height="14" rx="2"/></svg>'
+};
+/* unlock memory (per phone) */
+const store={
+ get(){try{return JSON.parse(localStorage.getItem('fs_unlock')||'[]')}catch(e){return[]}},
+ add(id){try{const a=this.get();if(!a.includes(id)){a.push(id);localStorage.setItem('fs_unlock',JSON.stringify(a))}}catch(e){}}
+};
+const unlocked=id=>store.get().includes(id);
+const norm=s=>s.toLowerCase().replace(/[\s·.\-_'’]/g,'');
+const fmt=t=>{if(!isFinite(t))return'0:00';const m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+String(s).padStart(2,'0')};
+
+function stop(){au.ontimeupdate=au.onloadedmetadata=au.onplay=au.onpause=au.onerror=null;au.pause();au.currentTime=0}
+function home(){
+ stop();
+ app.innerHTML=`
+ <header class="hero">
+  <p class="team">银河剧本团 2026 × 第五个季节</p>
+  <h1 class="title">第五个季节</h1>
+  <p class="en">The Fifth Season</p>
+  <p class="tag">回忆是生命的第五个季节</p>
+ </header>
+ <div class="stack">
+  <button class="act" data-go="#/1"><span class="txt"><span class="big">第一幕</span><small>选择你的角色，听属于你的声音</small></span><span class="ico">${I.ear}</span></button>
+  <button class="act locked" data-go="#/2"><span class="txt"><span class="big">第二幕</span><small>请等 DM 通知翻开下一幕再打开</small></span><span class="ico">${I.lock}</span></button>
+ </div>`;
+}
+function list(a){
+ stop();
+ const row=c=>`<button class="row ${c.g}" data-pick="${c.id}"><span class="av">${c.n[0]}</span><span class="nm">${c.n}</span>${a==2?(unlocked(c.id)?I.open:I.lock):I.next}</button>`;
+ app.innerHTML=`
+ <div class="bar"><button class="back" data-go="#/" aria-label="返回">${I.back}</button><h2>${ACT[a]}</h2></div>
+ <p class="note">${a==2?'请等 DM 通知翻开下一幕再打开。选择你的角色，输入口令后就能聆听。':'选择你自己的角色，戴上耳机，闭上眼睛。'}</p>
+ <div class="group">男生</div><div class="rows">${CH.filter(c=>c.g=='m').map(row).join('')}</div>
+ <div class="group">女生</div><div class="rows">${CH.filter(c=>c.g=='f').map(row).join('')}</div>`;
+}
+function player(a,c){
+ const src=`audio/${a}-${c.id}.mp3`;
+ if(!au.src.endsWith(src)){stop();au.src=src}
+ app.innerHTML=`
+ <div class="bar"><button class="back" data-go="#/${a}" aria-label="返回">${I.back}</button><h2>${ACT[a]}</h2></div>
+ <section class="card ${c.g}" id="card">
+  <div class="halo">${c.n[0]}</div>
+  <p class="who">${c.n}</p><p class="which">${ACT[a]}</p>
+  <button class="play" id="pp" aria-label="播放">${I.play}</button>
+  <div class="seek"><input type="range" id="sk" min="0" max="1000" value="0" aria-label="进度"></div>
+  <div class="time"><span id="t1">0:00</span><span id="t2">0:00</span></div>
+  <button class="loop" id="lp">${I.loop}<span>循环播放中</span></button>
+  <p class="err" id="er"></p>
+ </section>`;
+ const pp=$('#pp'),sk=$('#sk'),card=$('#card'),lp=$('#lp');
+ const sync=()=>{const d=au.duration||0,p=d?au.currentTime/d*100:0;sk.value=d?au.currentTime/d*1000:0;sk.style.setProperty('--p',p+'%');$('#t1').textContent=fmt(au.currentTime);$('#t2').textContent=fmt(d)};
+ const ui=()=>{pp.innerHTML=au.paused?I.play:I.pause;card.classList.toggle('playing',!au.paused)};
+ au.ontimeupdate=sync;au.onloadedmetadata=sync;au.onplay=ui;au.onpause=ui;au.onerror=()=>{$('#er').textContent='音频暂时打不开，请检查网络后刷新页面'};
+ pp.onclick=()=>{$('#er').textContent='';au.paused?au.play().catch(()=>{$('#er').textContent='无法播放，请再点一次'}):au.pause()};
+ sk.oninput=()=>{if(au.duration)au.currentTime=sk.value/1000*au.duration;sync()};
+ lp.onclick=()=>{au.loop=!au.loop;lp.classList.toggle('off',!au.loop);lp.querySelector('span').textContent=au.loop?'循环播放中':'循环已关闭'};
+ au.loop=true;sync();ui();
+ try{if('mediaSession'in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:c.n+' · '+ACT[a],artist:'第五个季节'});navigator.mediaSession.setActionHandler('play',()=>au.play());navigator.mediaSession.setActionHandler('pause',()=>au.pause())}}catch(e){}
+}
+function ask(c){
+ const m=document.createElement('div');m.className='mask';
+ m.innerHTML=`<div class="sheet"><h3>翻开第二幕</h3><p>${c.n}，请输入口令。可以写拼音，不分大小写。</p>
+ <input type="text" id="pw" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="口令">
+ <div class="btns"><button class="btn ghost" id="no">取消</button><button class="btn main" id="ok">翻开</button></div></div>`;
+ document.body.appendChild(m);
+ const sh=m.firstChild,pw=m.querySelector('#pw');setTimeout(()=>pw.focus(),250);
+ const close=()=>m.remove();
+ const go=()=>{
+  if(c.k.map(norm).includes(norm(pw.value))){store.add(c.id);close();location.hash='#/2/'+c.id}
+  else{sh.classList.remove('shake');void sh.offsetWidth;sh.classList.add('shake');pw.value='';pw.placeholder='口令不对，再想想'}
+ };
+ m.querySelector('#ok').onclick=go;m.querySelector('#no').onclick=close;
+ pw.onkeydown=e=>{if(e.key==='Enter')go()};
+ m.onclick=e=>{if(e.target===m)close()};
+}
+function render(){
+ const [,a,id]=location.hash.split('/');
+ const c=CH.find(x=>x.id===id);
+ if((a==='1'||a==='2')&&c){
+  if(a==='2'&&!unlocked(c.id)){location.replace('#/2');return}
+  player(+a,c);
+ }else if(a==='1'||a==='2')list(+a);
+ else home();
+ window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go;return}
+ const p=e.target.closest('[data-pick]');if(!p)return;
+ const c=CH.find(x=>x.id===p.dataset.pick),a=location.hash.endsWith('2')?2:1;
+ if(a===2&&!unlocked(c.id))ask(c);else location.hash='#/'+a+'/'+c.id;
+});
+window.addEventListener('hashchange',render);
+render();
+</script>
+</body>
+</html>
